@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhinav Roy, software engineer</title>
+<meta name="description" content="Software engineer at Flexport, previously Google Docs. Competitive programmer, Codeforces max rating 2094.">
+<meta name="theme-color" content="#0a1420">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --chamber: #0a1420;
+    --ink: #e3eaf0;
+    --ink-soft: #8d9daf;
+    --hot: #6f8cff;
+    --rule: rgb(227 234 240 / .12);
+    --pad: clamp(1.25rem, 5vw, 5rem);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html {
+    /* fiducial crosses, like the reference marks on bubble chamber film */
+    background: var(--chamber) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><path d='M60 54v12M54 60h12' stroke='%23e3eaf0' stroke-opacity='.1'/></svg>") fixed;
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 Archivo, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--hot); color: #fff; }
+  #bg { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .hero, main { position: relative; }
+
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; transition: color .15s; }
+  a:hover { color: var(--hot); }
+  a:focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; border-radius: 2px; }
+
+  .hero {
+    min-height: 100svh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 2rem var(--pad) 4rem;
+  }
+  h1 {
+    font-size: clamp(3.5rem, 14vw, 11rem);
+    font-weight: 800; font-stretch: 125%;
+    line-height: .85; letter-spacing: -.015em;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 60px rgb(111 140 255 / .25);
+  }
+  .lede { max-width: 34em; font-size: clamp(1.125rem, 2vw, 1.375rem); line-height: 1.45; }
+  .links { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin-top: 1.5rem; padding: 0; list-style: none; }
+
+  main { background: rgb(10 20 32 / .86); padding: 0 var(--pad); }
+  section {
+    display: grid; grid-template-columns: 13rem minmax(0, 42rem); gap: 1rem 3rem;
+    padding: 4.5rem 0; border-top: 1px solid var(--rule);
+  }
+  h2 { font-size: 1rem; font-weight: 700; font-stretch: 125%; position: sticky; top: 2rem; align-self: start; color: var(--hot); }
+  h3, dt { font-weight: 700; font-stretch: 112%; }
+  h3 { font-size: 1.25rem; }
+
+  .job + .job { margin-top: 3.5rem; }
+  .role { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; }
+  .muted { color: var(--ink-soft); font-size: .9375rem; }
+  ul { padding-left: 1.1em; margin-top: .75rem; }
+  li::marker { color: var(--hot); }
+  .job li + li, .muted + ul + .muted { margin-top: .6rem; }
+  dl > div + div { margin-top: 1.5rem; }
+  dd { margin-top: .2rem; color: #c3cdd7; }
+
+  .email {
+    display: inline-block; margin-top: .5rem;
+    font-size: clamp(1.5rem, 4.5vw, 3rem); font-weight: 700; font-stretch: 125%;
+    line-height: 1.1; overflow-wrap: anywhere;
+  }
+  footer { padding: 2rem 0 3rem; border-top: 1px solid var(--rule); }
+
+  @media (max-width: 760px) {
+    section { grid-template-columns: 1fr; padding: 3rem 0; }
+    h2 { position: static; }
+  }
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div>
+    <h1>Abhinav<br>Roy</h1>
+    <p class="lede">I'm a software engineer at Flexport, where I build logistics search and handle platform security. Before that I spent two years at Google making encrypted Google Docs open faster.</p>
+    <ul class="links">
+      <!-- TODO: replace with real profile URLs -->
+      <li><a href="https://github.com/YOUR-HANDLE">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/YOUR-HANDLE">LinkedIn</a></li>
+      <li><a href="https://codeforces.com/profile/higgsBoson">Codeforces</a></li>
+      <li><a href="mailto:abhiroycf@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section>
+    <h2>Work</h2>
+    <div>
+      <article class="job">
+        <div class="role"><h3>Flexport</h3><span class="muted">Nov 2024 – present</span></div>
+        <p class="muted">Software Engineer II, platform team</p>
+        <ul>
+          <li>Led the migration from Algolia to OpenSearch. Built the logistics search service behind search across Flexport's omni-channel platform, fed by change data capture pipelines (Maxwell) that stream database changes into OpenSearch in real time.</li>
+          <li>Owned security remediation across key systems: rotated RDS keys, moved Snowflake and service-to-service calls from basic auth to OAuth, and upgraded vulnerable packages in several microservices.</li>
+        </ul>
+        <p class="muted">AWS, TypeScript, JavaScript, Java, serverless, Kubernetes, Terraform</p>
+      </article>
+      <article class="job">
+        <div class="role"><h3>Google</h3><span class="muted">Aug 2022 – Nov 2024</span></div>
+        <p class="muted">Software Engineer, Workspace Editors (Google Docs)</p>
+        <ul>
+          <li>Worked on client-side encrypted (CSE) Google Docs, on the team that owns client and server-side document conversion.</li>
+          <li>Owned performance for CSE Office Editing Mode. Designed and built chunked conversion end to end, and moved CSE loading off the main thread into a worker.</li>
+          <li>Profiled the full client import flow and fixed the hotspots it turned up, including redundant byte copies and zip handling. Built a benchmarking framework to measure the result: about 50% faster at p99, with large gains in open latency. Won a bronze medal in Google's Perfy awards for this work.</li>
+        </ul>
+        <p class="muted">Java, JavaScript, Spanner</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Competitive programming</h2>
+    <dl>
+      <div>
+        <dt><a href="https://codeforces.com/profile/higgsBoson">Codeforces</a>, max rating 2094</dt>
+        <dd>Global rank 31 and India rank 2 in Round 712, where I was the first in the world to solve problem E. Global rank 38 and India rank 2 in Round 709.</dd>
+      </div>
+      <div>
+        <dt><a href="https://www.codechef.com/users/abhinav4047">CodeChef</a>, max rating 2371</dt>
+        <dd>Competing as abhinav4047.</dd>
+      </div>
+      <div>
+        <dt>ACM-ICPC 2020</dt>
+        <dd>Rank 25 in the Amritapuri online prelims, 72 at the Amritapuri regionals and 42 at the Kanpur-Mathura regionals.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <dl>
+      <div>
+        <dt>NIT Silchar</dt>
+        <dd>B.Tech in Computer Science, 2018 – 2022. GPA 8.63.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl>
+      <div><dt>Languages</dt><dd>C++, C, Java, Python, JavaScript, TypeScript, Go</dd></div>
+      <div><dt>Data</dt><dd>MySQL, MongoDB, Redis, Spanner, Kafka, OpenSearch</dd></div>
+      <div><dt>Infrastructure</dt><dd>AWS, Kubernetes, Terraform, serverless, Django</dd></div>
+    </dl>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div>
+      <p>Email is the quickest way to reach me.</p>
+      <a class="email" href="mailto:abhiroycf@gmail.com">abhiroycf@gmail.com</a>
+    </div>
+  </section>
+
+  <footer class="muted">© 2026 Abhinav Roy</footer>
+</main>
+
+<script>
+  const cv = document.getElementById('bg'), ctx = cv.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const INK = '210,225,240', HOT = '111,140,255';
+  const LIFE = 480, FADE = 200, STEPS = 4, DS = 2, TICK = 1000 / 60, SWIRL = 180;
+  let W, H, events = [], sparks = [], rings = [], dust = [], tick = 0;
+  const mouse = { x: -1e4, y: -1e4 };
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const sign = () => (Math.random() < .5 ? 1 : -1);
+
+  // ---- ambient dust: drifts upward, swirls around the cursor, gets blown away by collisions
+  const mote = () => {
+    const vx = rnd(-.12, .12), vy = rnd(-.3, -.05);
+    return { x: rnd(0, W), y: rnd(0, H), vx, vy, bx: vx, by: vy, s: rnd(.6, 2), tw: rnd(0, 7), hot: Math.random() < .12 };
+  };
+
+  function moveDust() {
+    for (const d of dust) {
+      const dx = d.x - mouse.x, dy = d.y - mouse.y, r = Math.hypot(dx, dy);
+      if (r < SWIRL && r > 1) {
+        const f = (1 - r / SWIRL) * .25;
+        d.vx += (-dy / r + dx / r * .4) * f; // mostly orbit, a little push outward
+        d.vy += (dx / r + dy / r * .4) * f;
+      }
+      d.vx += (d.bx - d.vx) * .03; d.vy += (d.by - d.vy) * .03;
+      d.x += d.vx; d.y += d.vy; d.tw += .03;
+      if (d.x < -10) d.x = W + 10; else if (d.x > W + 10) d.x = -10;
+      if (d.y < -10) d.y = H + 10; else if (d.y > H + 10) d.y = -10;
+    }
+  }
+
+  // ---- collision tracks
+  // r: radius of curvature in px (momentum), q: charge (0 = neutral, invisible until it decays),
+  // loss: fraction of momentum kept per step, so tracks tighten into spirals as they slow down
+  const track = (x, y, a, r, q, loss, hot = false) =>
+    ({ x, y, vx: Math.cos(a), vy: Math.sin(a), r, q, loss, hot, decay: q ? 0 : rnd(30, 90), pts: [x, y], live: true });
+
+  function add(ts) {
+    const e = { ts, age: 0 };
+    events.push(e);
+    if (events.length > 40) events.shift();
+    return e;
+  }
+
+  function burst(x, y) {
+    const a = rnd(0, 7), ts = [
+      track(x, y, a, rnd(300, 900), 1, .998, true), // highlighted back-to-back pair
+      track(x, y, a + Math.PI, rnd(300, 900), -1, .998, true),
+    ];
+    for (let i = rnd(8, 18); i > 0; i--) {
+      const k = Math.random(), b = rnd(0, 7);
+      ts.push(k < .15 ? track(x, y, b, 0, 0, 1)                      // neutral, decays into a V
+        : k < .5 ? track(x, y, b, rnd(15, 45), sign(), rnd(.97, .985)) // soft, curls up fast
+        : track(x, y, b, rnd(120, 700), sign(), rnd(.993, .999)));     // hard, long and gently bent
+    }
+    for (let i = 0; i < 28; i++) {
+      const b = rnd(0, 7), v = rnd(1.5, 9);
+      sparks.push({ x, y, vx: Math.cos(b) * v, vy: Math.sin(b) * v, life: 1 });
+    }
+    rings.push({ x, y, r: 0, life: 1 });
+    for (const d of dust) { // shockwave
+      const dx = d.x - x, dy = d.y - y, r = Math.hypot(dx, dy);
+      if (r < 260 && r > 1) { const f = (1 - r / 260) * 7; d.vx += dx / r * f; d.vy += dy / r * f; }
+    }
+    return add(ts);
+  }
+
+  function step(t, ts) {
+    if (t.q) {
+      const th = t.q * DS / t.r, c = Math.cos(th), s = Math.sin(th);
+      [t.vx, t.vy] = [t.vx * c - t.vy * s, t.vx * s + t.vy * c];
+      t.r *= t.loss;
+    }
+    t.x += t.vx * DS; t.y += t.vy * DS;
+    if (t.q) t.pts.push(t.x, t.y);
+    else if (--t.decay < 0) {
+      t.live = false;
+      const a = Math.atan2(t.vy, t.vx), o = rnd(.15, .5);
+      ts.push(track(t.x, t.y, a - o, rnd(80, 300), 1, .996), track(t.x, t.y, a + o, rnd(80, 300), -1, .996));
+    }
+    if ((t.q && t.r < 4) || t.x < -99 || t.x > W + 99 || t.y < -99 || t.y > H + 99 || t.pts.length > 1200) t.live = false;
+  }
+
+  function update() {
+    if (++tick % 150 === 0) burst(rnd(.1, .9) * W, rnd(.1, .9) * H);
+    for (const e of events) {
+      e.age++;
+      for (const t of e.ts) for (let i = 0; i < STEPS && t.live; i++) step(t, e.ts);
+    }
+    events = events.filter(e => e.age < LIFE);
+    for (const s of sparks) { s.x += s.vx; s.y += s.vy; s.vx *= .92; s.vy *= .92; s.life -= .025; }
+    sparks = sparks.filter(s => s.life > 0);
+    for (const g of rings) { g.r += 6; g.life -= .025; }
+    rings = rings.filter(g => g.life > 0);
+    moveDust();
+  }
+
+  // ponytail: redraws every point of every live track each frame; cache faded events to an offscreen canvas if it janks
+  function render() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter'; // overlapping light adds up, like glowing trails
+
+    if (mouse.x > -1e3) {
+      const g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 260);
+      g.addColorStop(0, `rgba(${HOT},.09)`); g.addColorStop(1, `rgba(${HOT},0)`);
+      ctx.fillStyle = g; ctx.fillRect(mouse.x - 260, mouse.y - 260, 520, 520);
+    }
+
+    for (const d of dust) {
+      ctx.fillStyle = `rgba(${d.hot ? HOT : INK},${.25 + .25 * Math.sin(d.tw)})`;
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.s, 0, 7); ctx.fill();
+    }
+
+    for (const g of rings) {
+      ctx.strokeStyle = `rgba(${HOT},${g.life * .35})`; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, 7); ctx.stroke();
+    }
+
+    for (const e of events) {
+      const a = Math.min(1, (LIFE - e.age) / FADE);
+      if (e.age < 20) { // flash at the vertex
+        const f = ctx.createRadialGradient(e.ts[0].pts[0], e.ts[0].pts[1], 0, e.ts[0].pts[0], e.ts[0].pts[1], 60);
+        f.addColorStop(0, `rgba(255,255,255,${(1 - e.age / 20) * .8})`); f.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = f; ctx.fillRect(e.ts[0].pts[0] - 60, e.ts[0].pts[1] - 60, 120, 120);
+      }
+      for (const t of e.ts) {
+        const p = t.pts, c = t.hot ? HOT : INK;
+        if (p.length < 4) continue;
+        ctx.beginPath();
+        ctx.moveTo(p[0], p[1]);
+        for (let i = 2; i < p.length; i += 2) ctx.lineTo(p[i], p[i + 1]);
+        ctx.lineWidth = t.hot ? 6 : 3; ctx.strokeStyle = `rgba(${c},${a * (t.hot ? .14 : .05)})`; ctx.stroke(); // glow
+        ctx.lineWidth = t.hot ? 1.4 : .9; ctx.strokeStyle = `rgba(${c},${a * (t.hot ? .95 : .5)})`; ctx.stroke(); // core
+        if (t.live && t.q) { // bright head on tracks still moving
+          ctx.fillStyle = `rgba(${c},.9)`;
+          ctx.beginPath(); ctx.arc(t.x, t.y, t.hot ? 2.2 : 1.5, 0, 7); ctx.fill();
+        }
+      }
+    }
+
+    for (const s of sparks) {
+      ctx.fillStyle = `rgba(255,240,220,${s.life})`;
+      ctx.beginPath(); ctx.arc(s.x, s.y, 1.4 * s.life + .3, 0, 7); ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  let last = 0, acc = 0;
+  function frame(now) {
+    acc += Math.min(now - last, 100); last = now; // fixed timestep: same speed on 60 Hz and 120 Hz screens
+    for (; acc >= TICK; acc -= TICK) update();
+    render();
+    requestAnimationFrame(frame);
+  }
+
+  function size() {
+    const d = devicePixelRatio || 1;
+    W = innerWidth; H = innerHeight;
+    cv.width = W * d; cv.height = H * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    const n = Math.min(260, W * H / 5000 | 0);
+    while (dust.length < n) dust.push(mote());
+    dust.length = n;
+    if (still) render();
+  }
+  size();
+  addEventListener('resize', size);
+
+  if (still) {
+    // reduced motion: one finished event, drawn once
+    const e = burst(W * .68, H * .38);
+    for (let i = 0; i < 600; i++) for (const t of e.ts) if (t.live) step(t, e.ts);
+    e.age = 20; sparks = []; rings = [];
+    render();
+  } else {
+    burst(W * .68, H * .38);
+    requestAnimationFrame(frame);
+    addEventListener('click', e => { if (!e.target.closest('a')) burst(e.clientX, e.clientY); });
+    let lx = 0, ly = 0;
+    addEventListener('pointermove', e => {
+      mouse.x = e.clientX; mouse.y = e.clientY;
+      // moving the pointer knocks loose small electrons that curl up behind it
+      const dx = e.clientX - lx, dy = e.clientY - ly;
+      if (dx * dx + dy * dy < 6400) return;
+      lx = e.clientX; ly = e.clientY;
+      add([track(lx, ly, Math.atan2(dy, dx) + rnd(-1.2, 1.2), rnd(12, 30), sign(), rnd(.965, .98))]);
+    });
+    const away = () => { mouse.x = mouse.y = -1e4; };
+    document.documentElement.addEventListener('pointerleave', away);
+    addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') away(); });
+  }
+</script>
+</body>
+</html>
